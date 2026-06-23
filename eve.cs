@@ -245,7 +245,7 @@ namespace EVEBitmapViewer
         const string EveDLL = @"eve.dll";
                 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
-        public static extern int rEVE_Init(int display, int board, int touch);
+        public static extern int EVE_Init(int display, int board, int touch);
 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
         public static extern void Send_CMD(UInt32 data);
