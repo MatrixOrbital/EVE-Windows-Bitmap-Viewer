@@ -245,7 +245,7 @@ namespace EVEBitmapViewer
         const string EveDLL = @"eve.dll";
                 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
-        public static extern int FT81x_Init(int display, int board, int touch);
+        public static extern int rEVE_Init(int display, int board, int touch);
 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
         public static extern void Send_CMD(UInt32 data);
@@ -267,6 +267,10 @@ namespace EVEBitmapViewer
 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
         public static extern Int32 Display_Height();
+
+        [DllImport(EveDLL, CharSet = CharSet.Ansi)]
+        public static extern Int32 Display_VOffset();
+
 
         [DllImport(EveDLL, CharSet = CharSet.Ansi)]
         public static extern int SPI_GetNumChannels(ref UInt32 numChannels);
@@ -311,18 +315,21 @@ namespace EVEBitmapViewer
 
         public static List<EveDisplay> Displays = new List<EveDisplay>()
         {
-            new EveDisplay(9, "10.1  1280x800"),
-            new EveDisplay(10,"7.0   1024x600"),
-            new EveDisplay(1 ,"7.0    800x480"),
-            new EveDisplay(2, "5.0    800x480"),
-            new EveDisplay(3, "4.3    480x272"), 
-            new EveDisplay(13,"4.3    800x480"), 
-            new EveDisplay(8, "4.0    720x720"),
-            new EveDisplay(4, "3.9    480x128"),
-            new EveDisplay(5, "3.8    480x116"),
-            new EveDisplay(6, "3.5    320x240"),
-            new EveDisplay(7, "2.9    320x102"),
-            new EveDisplay(11,"2.4    320x240"),
+            new EveDisplay(19,"10.4 IPS 1024x100"),
+            new EveDisplay(9, "10.1     1280x800"),
+            new EveDisplay(10,"7.0      1024x600"),
+            new EveDisplay(1 ,"7.0       800x480"),
+            new EveDisplay(2, "5.0       800x480"),
+            new EveDisplay(3, "4.3       480x272"), 
+            new EveDisplay(13,"4.3       800x480"), 
+            new EveDisplay(8, "4.0       720x720"),
+            new EveDisplay(4, "3.9       480x128"),
+            new EveDisplay(5, "3.8       480x116"),
+            new EveDisplay(20,"3.8  IPS  480x116"),
+            new EveDisplay(6, "3.5       320x240"),
+            new EveDisplay(7, "2.9       320x102"),
+            new EveDisplay(18,"2.9  IPS  320x102"),
+            new EveDisplay(11,"2.4       320x240"),
         };
 
     }

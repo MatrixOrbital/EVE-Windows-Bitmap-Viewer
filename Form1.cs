@@ -17,6 +17,7 @@ namespace EVEBitmapViewer
     {
         void MakeScreen_MatrixOrbital(int DotSize)
         {
+            int v = EVE.Display_VOffset();
             EVE.Send_CMD(EVE.CMD_DLSTART);                //Start a new display list
             EVE.Send_CMD(EVE.VERTEXFORMAT(0));                //setup VERTEX2F to take pixel coordinates
             EVE.Send_CMD(EVE.CLEAR_COLOR_RGB(0, 0, 0));   //Determine the clear screen color
@@ -25,11 +26,11 @@ namespace EVEBitmapViewer
             EVE.Send_CMD(EVE.POINT_SIZE(DotSize * 16));   // set point size to DotSize pixels. Points = (pixels x 16)
             EVE.Send_CMD(EVE.BEGIN(EVE.POINTS));          // start drawing point
             EVE.Send_CMD(EVE.TAG(1));                     // Tag the blue dot with a touch ID
-            EVE.Send_CMD(EVE.VERTEX2F(EVE.Display_Width()/2, EVE.Display_Height()/2));  // place blue point
+            EVE.Send_CMD(EVE.VERTEX2F(EVE.Display_Width()/2, v + EVE.Display_Height()/2));  // place blue point
             EVE.Send_CMD(EVE.END());                      // end drawing point
             EVE.Send_CMD(EVE.COLOR_RGB(255, 255, 255));   //Change color to white for text
 
-            EVE.Cmd_Text((ushort)(EVE.Display_Width()/2), (ushort)(EVE.Display_Height()/2), 30, EVE.OPT_CENTER, " MATRIX         ORBITAL"); //Write text in the center of the screen
+            EVE.Cmd_Text((ushort)(EVE.Display_Width()/2), (ushort)(v+EVE.Display_Height()/2), 30, EVE.OPT_CENTER, " MATRIX         ORBITAL"); //Write text in the center of the screen
 
             EVE.Send_CMD(EVE.DISPLAY());                     //End the display list
             EVE.Send_CMD(EVE.CMD_SWAP);                      //Swap commands into RAM
@@ -202,8 +203,8 @@ namespace EVEBitmapViewer
                 EVE.Send_CMD(2 << 16);
                 EVE.Send_CMD(EVE.CMD_SETMATRIX);
             }
-            EVE.Send_CMD(EVE.VERTEX2II(0, 0, 0, 0));              // Define the placement position of the previously defined holding area.
-            EVE.Send_CMD(EVE.END());                                           // end placing bitmaps
+            EVE.Send_CMD(EVE.VERTEX2II(0, EVE.Display_VOffset(), 0, 0));         // Define the placement position of the previously defined holding area.
+            EVE.Send_CMD(EVE.END());                         // end placing bitmaps
 
             EVE.Send_CMD(EVE.DISPLAY());                     //End the display list
             EVE.Send_CMD(EVE.CMD_SWAP);                      //Swap commands into RAM
@@ -325,7 +326,7 @@ namespace EVEBitmapViewer
             {
                 EVE.EveDisplay disp = cbModel.SelectedItem as EVE.EveDisplay;
                 int model = disp.id;
-                int res = EVE.FT81x_Init(model, EVE.BOARD_EVE2, EVE.TOUCH_TPN);
+                int res = EVE.EVE_Init(model, EVE.BOARD_EVE2, EVE.TOUCH_TPN);
                 if (res > 1)
                 {
                     string EVE_ID = string.Format("Unknown 0x{0:x8}",res);
@@ -380,6 +381,11 @@ namespace EVEBitmapViewer
             {
                 DisplayImage(CurrentImage);
             }
+        }
+
+        private void cbModel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
