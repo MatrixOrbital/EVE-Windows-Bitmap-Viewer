@@ -319,6 +319,7 @@ namespace EVEBitmapViewer
             new EveDisplay(9, "10.1     1280x800"),
             new EveDisplay(10,"7.0      1024x600"),
             new EveDisplay(1 ,"7.0       800x480"),
+            new EveDisplay(15,"5.2       480x128"),
             new EveDisplay(2, "5.0       800x480"),
             new EveDisplay(3, "4.3       480x272"), 
             new EveDisplay(13,"4.3       800x480"), 
