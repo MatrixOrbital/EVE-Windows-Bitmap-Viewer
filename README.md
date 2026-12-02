@@ -7,11 +7,11 @@ EVE2, EVE3 or EVE4 Series Display](https://www.matrixorbital.com/ftdi-eve)
 
 To use this application you will require 
 
-[EVE2-USB2SPI-KIT-A](https://www.matrixorbital.com/eve2-usb2spi-kit-a) module or
+[EVE2-USB2SPI-KIT-A](https://www.matrixorbital.com/eve2-usb2spi-kit-a) module (not recommended) or
 
-[EVE-USB2SPI-KIT-B](https://www.matrixorbital.com/eve-usb2spi-kit-b) module or
+[EVE-USB2SPI-KIT-B](https://www.matrixorbital.com/eve-usb2spi-kit-b) module (not recommended) or
 
-[EVE-USB2SPI-KIT-C](https://www.matrixorbital.com/eve-usb2spi-kit-c) module or
+[EVE-USB2SPI-KIT-C](https://www.matrixorbital.com/eve-usb2spi-kit-c) module (NEW and recommended) or
 
 [EVE3x USB version](https://www.matrixorbital.com/index.php?route=product/search&search=eve3x) TFT Display or
 
