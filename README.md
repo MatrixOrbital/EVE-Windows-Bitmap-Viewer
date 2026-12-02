@@ -11,7 +11,7 @@ To use this application you will require
 
 [EVE-USB2SPI-KIT-B](https://www.matrixorbital.com/eve-usb2spi-kit-b) module or
 
-[EVE-USB2SPI-KIT-C] (new, recommended)(https://www.matrixorbital.com/eve-usb2spi-kit-c) module or
+[EVE-USB2SPI-KIT-C](https://www.matrixorbital.com/eve-usb2spi-kit-c) module or
 
 [EVE3x USB version](https://www.matrixorbital.com/index.php?route=product/search&search=eve3x) TFT Display or
 
